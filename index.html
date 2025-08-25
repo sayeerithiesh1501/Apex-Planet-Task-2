@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enhanced Web Page</title>
+    <style>
+        /* Global styles */
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            background: #f0f4f8;
+            color: #333;
+        }
+        /* Navigation styles (Flexbox) */
+        
+        nav {
+            display: flex;
+            background-color: #1a73e8;
+            padding: 12px;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            border-radius: 6px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+        
+        nav a:hover,
+        nav a:focus {
+            background-color: #155ab6;
+            outline: none;
+        }
+        /* Responsive grid layout */
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+        
+        aside {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(26, 115, 232, 0.15);
+        }
+        
+        main {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(26, 115, 232, 0.15);
+        }
+        /* Contact form styles */
+        
+        form {
+            max-width: 100%;
+        }
+        
+        form h2 {
+            margin-top: 0;
+            color: #1a73e8;
+        }
+        
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 2px solid #cbd7e6;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: #1a73e8;
+            outline: none;
+            background-color: #f0f4ff;
+        }
+        
+        .error-message {
+            color: #d93025;
+            font-size: 0.875rem;
+            margin-top: 4px;
+            height: 18px;
+        }
+        
+        .form-buttons {
+            margin-top: 24px;
+        }
+        
+        input[type="submit"],
+        button.reset {
+            padding: 12px 22px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-right: 12px;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="submit"]:hover,
+        button.reset:hover,
+        input[type="submit"]:focus,
+        button.reset:focus {
+            background-color: #155ab6;
+            outline: none;
+        }
+        /* To-do list styles */
+        
+        #todoSection {
+            margin-top: 30px;
+        }
+        
+        #todoSection h2 {
+            color: #1a73e8;
+        }
+        
+        #taskInput {
+            width: 70%;
+            padding: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            border: 2px solid #cbd7e6;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+        
+        #taskInput:focus {
+            border-color: #1a73e8;
+            outline: none;
+            background-color: #f0f4ff;
+        }
+        
+        #addTaskBtn,
+        #clearAllBtn {
+            padding: 11px 18px;
+            margin-left: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+        }
+        
+        #addTaskBtn {
+            background-color: #1a73e8;
+            color: white;
+        }
+        
+        #addTaskBtn:hover,
+        #addTaskBtn:focus {
+            background-color: #155ab6;
+            outline: none;
+        }
+        
+        #clearAllBtn {
+            background-color: #d93025;
+            color: white;
+            margin-left: 15px;
+        }
+        
+        #clearAllBtn:hover,
+        #clearAllBtn:focus {
+            background-color: #a2221a;
+            outline: none;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        
+        li {
+            background: #eaf1fb;
+            margin: 5px 0;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 6px;
+            align-items: center;
+            font-size: 1rem;
+        }
+        
+        li button {
+            background-color: #d93025;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        li button:hover,
+        li button:focus {
+            background-color: #a2221a;
+            outline: none;
+        }
+        
+        #taskCounter {
+            margin-top: 12px;
+            font-style: italic;
+            color: #555;
+        }
+        /* Responsive adjustments */
+        
+        @media (max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            #taskInput {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            #addTaskBtn,
+            #clearAllBtn {
+                width: 100%;
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            .form-buttons input,
+            .form-buttons button.reset {
+                width: 48%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="container">
+        <aside>
+            <h3>Side Menu</h3>
+            <p>Useful links and info here.</p>
+        </aside>
+        <main>
+            <section id="contactFormSection">
+                <form id="contactForm" novalidate>
+                    <h2>Contact Us</h2>
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" />
+                    <div class="error-message" id="nameError"></div>
+
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" />
+                    <div class="error-message" id="emailError"></div>
+
+                    <div class="form-buttons">
+                        <input type="submit" value="Submit" />
+                        <button type="button" class="reset" id="resetForm">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="todoSection">
+                <h2>To-Do List</h2>
+                <input type="text" id="taskInput" placeholder="Add new task" aria-label="New task input" />
+                <button id="addTaskBtn" aria-label="Add task button">Add</button>
+                <button id="clearAllBtn" aria-label="Clear all tasks button">Clear All</button>
+
+                <ul id="taskList"></ul>
+                <div id="taskCounter">No tasks yet.</div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Contact form validation with inline errors
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const resetBtn = document.getElementById('resetForm');
+
+        function validateEmail(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        function clearErrors() {
+            nameError.textContent = '';
+            emailError.textContent = '';
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            clearErrors();
+
+            let valid = true;
+            if (nameInput.value.trim() === '') {
+                nameError.textContent = 'Name is required.';
+                valid = false;
+            }
+            if (emailInput.value.trim() === '') {
+                emailError.textContent = 'Email is required.';
+                valid = false;
+            } else if (!validateEmail(emailInput.value.trim())) {
+                emailError.textContent = 'Please enter a valid email address.';
+                valid = false;
+            }
+
+            if (valid) {
+                alert('Form submitted successfully!');
+                form.reset();
+                clearErrors();
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            clearErrors();
+        });
+
+        // To-do list functionality with task counter and clear all
+        const addBtn = document.getElementById('addTaskBtn');
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const taskCounter = document.getElementById('taskCounter');
+
+        function updateTaskCounter() {
+            const count = taskList.children.length;
+            taskCounter.textContent = count === 0 ? 'No tasks yet.' : `Tasks remaining: ${count}`;
+        }
+
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (taskText === '') {
+                alert('Please enter a task');
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.textContent = taskText;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = 'Remove';
+            removeBtn.setAttribute('aria-label', `Remove task: ${taskText}`);
+            removeBtn.onclick = () => {
+                taskList.removeChild(li);
+                updateTaskCounter();
+            };
+
+            li.appendChild(removeBtn);
+            taskList.appendChild(li);
+
+            taskInput.value = '';
+            updateTaskCounter();
+            taskInput.focus();
+        }
+
+        function clearAllTasks() {
+            if (taskList.children.length === 0) return;
+            if (confirm('Are you sure you want to clear all tasks?')) {
+                while (taskList.firstChild) {
+                    taskList.removeChild(taskList.firstChild);
+                }
+                updateTaskCounter();
+                taskInput.focus();
+            }
+        }
+
+        addBtn.addEventListener('click', addTask);
+
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        clearAllBtn.addEventListener('click', clearAllTasks);
+
+        // Initialize counter on page load
+        updateTaskCounter();
+    </script>
+
+</body>
+
+</html>
